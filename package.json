@@ -1,0 +1,16 @@
+{
+  "name": "attorneys-com-pk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "audit": "python3 scripts/audit.py"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "engines": { "node": "22.x" }
+}

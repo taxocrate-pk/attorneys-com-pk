@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages, hubs, urlOf } from '../lib/pages.js';
+import { site, wa } from '../data/site.js';
+import { titleCase, md } from '../lib/util.js';
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { slug: p.slug === '' ? undefined : p.slug }, props: { page: p } }));
+}
+const { page } = Astro.props;
+const tiles = hubs.slice().sort((a, b) => a.order - b.order);
+---
+<Base page={page}>
+  {page.sections.map((s) => (
+    <section>
+      <h2>{titleCase(s.h2)}</h2>
+      {s.body.map((b) => {
+        if (typeof b === 'string') return <p set:html={md(b)}></p>;
+        if (b.h3) return <h3>{titleCase(b.h3)}</h3>;
+        if (b.ul) return <ul>{b.ul.map((i) => <li set:html={md(i)}></li>)}</ul>;
+        if (b.ol) return <ol>{b.ol.map((i) => <li set:html={md(i)}></li>)}</ol>;
+        if (b.note) return <p class="note" set:html={md(b.note)}></p>;
+        if (b.table) return (
+          <div class="tw" tabindex="0" role="region" aria-label={b.table.caption}>
+            <table>
+              <caption>{titleCase(b.table.caption)}</caption>
+              <thead><tr>{b.table.head.map((h) => <th scope="col">{titleCase(h)}</th>)}</tr></thead>
+              <tbody>{b.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row" set:html={md(c)}></th> : <td set:html={md(c)}></td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        );
+        if (b.figure && page.image) return (
+          <figure class="fig"><img src={`/images/${page.image.file}.webp`} width="960" height="640" alt={page.image.alt} loading="lazy" decoding="async"><figcaption>{page.image.caption}</figcaption></figure>
+        );
+        return null;
+      })}
+      {s.tiles && (
+        <div class="grid">
+          {tiles.filter((t) => s.tiles === 'all' || s.tiles.includes(t.slug)).map((t) => (
+            <article class="tile">
+              <img src={`/images/${t.image.file}.webp`} width="960" height="640" alt={t.image.alt} loading="lazy" decoding="async">
+              <div><h3><a href={urlOf(t)} target="_blank" rel="noopener">{titleCase(t.crumb || t.h1)}</a></h3><p>{t.card}</p></div>
+            </article>
+          ))}
+        </div>
+      )}
+      {s.offices && (
+        <div class="offices">
+          <div class="card"><h3>Karachi: Head Office</h3><p>{site.office.name}. By appointment.</p><a class="btn btn-wa" href={wa()} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a></div>
+          {site.cityCards.map((c) => (
+            <div class="card"><h3>{c.city}</h3><p>{c.addr}. By appointment.</p><a class="btn btn-wa" href={`https://wa.me/${c.wa}`} target="_blank" rel="noopener">WhatsApp {c.show}</a></div>
+          ))}
+          <div class="card"><h3>Other Branches</h3><p>{site.branches.filter((b) => !['Lahore', 'Islamabad'].includes(b)).join(', ')}: by appointment through WhatsApp.</p></div>
+        </div>
+      )}
+    </section>
+  ))}
+</Base>
