@@ -1,0 +1,181 @@
+---
+import '../styles/main.css';
+import { site, wa, people } from '../data/site.js';
+import { titleCase, md, plain } from '../lib/util.js';
+import { hubs, urlOf, bySlug } from '../lib/pages.js';
+import hero from '../data/hero.json';
+
+const { page } = Astro.props;
+const url = site.url + urlOf(page);
+const h1 = titleCase(page.h1);
+const pageTitle = titleCase(page.title);
+const fullTitle = page.slug === '' ? `${pageTitle} | ${site.name}` : `${pageTitle} | ${site.name}`;
+const rev = page.reviewer ? people[page.reviewer] : null;
+const isHome = page.slug === '';
+const crumbs = [{ n: 'Home', u: '/' }];
+if (page.type === 'hub') crumbs.push({ n: 'Practice Areas', u: '/practice-areas/' });
+if (!isHome) crumbs.push({ n: titleCase(page.crumb || page.h1), u: urlOf(page) });
+const waLink = wa();
+const waPage = wa(page.waText || site.waText);
+const faq = page.faq || [];
+const nav = hubs.slice().sort((a, b) => a.order - b.order);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', name: site.name, url: site.url + '/', inLanguage: 'en-PK' },
+  { '@context': 'https://schema.org', '@type': ['LegalService', 'Organization'], '@id': site.url + '/#org', name: site.name, url: site.url + '/', telephone: '+92 316 6644789',
+    foundingDate: '1985', areaServed: { '@type': 'Country', name: 'Pakistan' },
+    address: { '@type': 'PostalAddress', streetAddress: site.office.street, addressLocality: 'Karachi', addressCountry: 'PK' },
+    image: site.url + '/images/home.webp' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.n, item: site.url + c.u })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', url, name: pageTitle, description: page.desc, inLanguage: 'en-PK', isPartOf: { '@id': site.url + '/#website' }, dateModified: site.updated,
+    ...(rev ? { reviewedBy: { '@type': 'Person', name: rev.name, jobTitle: rev.role } } : { reviewedBy: { '@id': site.url + '/#org' } }),
+    ...(page.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: site.url + '/images/' + page.image.file + '.webp', caption: page.image.caption } } : {}) },
+];
+if (page.type === 'hub' || page.type === 'local') schema.push({ '@context': 'https://schema.org', '@type': 'Service', name: h1, serviceType: page.service || h1, provider: { '@id': site.url + '/#org' }, areaServed: { '@type': 'Country', name: 'Pakistan' }, description: page.desc, url });
+if (faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: titleCase(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const ld = schema.map((s) => JSON.stringify(s)).join('');
+const imgSrc = page.image ? `/images/${page.image.file}.webp` : null;
+---
+<!doctype html>
+<html lang="en-PK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={page.desc}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={page.desc}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:site_name" content={site.name}>
+<meta property="og:locale" content="en_PK">
+{imgSrc && <meta property="og:image" content={site.url + imgSrc}>}
+<meta name="theme-color" content="#1F3FBF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" set:html={ld.replace(/\}\{/g, '}</script><script type="application/ld+json">{')}></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+  <div class="w">
+    <a class="logo" href="/" target="_blank" rel="noopener" aria-label="Attorneys of Pakistan home"><i></i>Attorneys of Pakistan</a>
+    <input type="checkbox" id="nt" class="nt" aria-label="Menu toggle">
+    <label for="nt" class="burger" aria-hidden="true"><b></b></label>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="/" target="_blank" rel="noopener">Home</a></li>
+        <li class="dd"><a href="/practice-areas/" target="_blank" rel="noopener">Practice Areas</a>
+          <ul>
+            {nav.map((h) => <li><a href={urlOf(h)} target="_blank" rel="noopener">{titleCase(h.crumb || h.h1)}</a></li>)}
+          </ul>
+        </li>
+        <li><a href="/karachi/" target="_blank" rel="noopener">Karachi</a></li>
+        <li><a href="/courts-we-appear-in/" target="_blank" rel="noopener">Courts</a></li>
+        <li><a href="/about/" target="_blank" rel="noopener">About</a></li>
+        <li><a href="/contact/" target="_blank" rel="noopener">Contact</a></li>
+      </ul>
+      <a class="btn btn-wa btn-hd" href={waLink} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{isHome ? (
+  <section class="hero">
+    <div class="w">
+      <div>
+        <ol class="crumbs"><li>Home</li></ol>
+        <h1>{titleCase(hero.h1)}</h1>
+        <p class="tag">{hero.tagline}</p>
+        <div class="cta">
+          <a class="btn btn-wa" href={waPage} target="_blank" rel="noopener">{hero.primaryCta}</a>
+          <a class="btn btn-line" href={hero.secondaryHref} target="_blank" rel="noopener">{hero.secondaryCta}</a>
+        </div>
+        <ul class="stats">{hero.stats.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}</ul>
+      </div>
+      <figure><img src={`/images/${hero.image}.webp`} width="960" height="640" alt={hero.imageAlt} title="Commercial and litigation lawyers in Pakistan" fetchpriority="high" decoding="async"></figure>
+    </div>
+  </section>
+) : (
+  <section class="hero">
+    <div class="w" style={imgSrc ? '' : 'grid-template-columns:1fr'}>
+      <div>
+        <ol class="crumbs">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.u} target="_blank" rel="noopener">{c.n}</a> : c.n}</li>)}</ol>
+        <h1>{h1}</h1>
+        <p class="tag">{page.tagline}</p>
+        <div class="cta"><a class="btn btn-wa" href={waPage} target="_blank" rel="noopener">WhatsApp Our Team</a></div>
+      </div>
+      {imgSrc && <figure><img src={imgSrc} width="960" height="640" alt={page.image.alt} title={page.image.title} fetchpriority="high" decoding="async"></figure>}
+    </div>
+  </section>
+)}
+<div class="w layout">
+  <article class="art">
+    <slot />
+    {faq.length > 0 && (
+      <section class="faq">
+        <h2>{titleCase(page.faqH2 || 'Frequently Asked Questions on ' + (page.crumb || page.h1))}</h2>
+        {faq.map(([q, a]) => <details><summary><h3>{titleCase(q)}</h3></summary><p set:html={md(a)}></p></details>)}
+      </section>
+    )}
+    {page.type !== 'plain' && (
+      <section>
+        <h2>Reviewed By</h2>
+        {rev ? (
+          <div class="rev">
+            <img src={`/images/team-${rev.photo}.webp`} width="96" height="114" alt={`${rev.name}, ${rev.role}`} title={`${rev.name}, ${rev.role}`} loading="lazy" decoding="async">
+            <p><strong>{rev.name}</strong>, {rev.role}<small>Reviewed for general accuracy on {site.updatedText}. This page is information, not advice on your file. Matters go first to our own in-house lawyers; where our own lawyer is not available in a city or forum, an independent lawyer of our network is instructed.</small></p>
+          </div>
+        ) : (
+          <p>Pages on this site are reviewed by named lawyers; each page shows its reviewer. Matters go first to our own in-house lawyers, and to independent network lawyers where our own are not available.</p>
+        )}
+      </section>
+    )}
+  </article>
+  <aside class="side">
+    <section class="card">
+      <h3>Message Us On WhatsApp</h3>
+      <p>Share the court, the parties and the documents you hold. Free consultation: 15 minutes at our office; by phone (WhatsApp call) the first 5 minutes are free.</p>
+      <a class="btn btn-wa" href={waPage} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a>
+    </section>
+    <section class="card">
+      <h3>Related Practice Areas</h3>
+      <ul>
+        {(page.related || []).map((s) => bySlug[s] && <li><a href={urlOf(bySlug[s])} target="_blank" rel="noopener">{titleCase(bySlug[s].crumb || bySlug[s].h1)}</a></li>)}
+        <li><a href="/practice-areas/" target="_blank" rel="noopener">All Practice Areas</a></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+</main>
+<footer class="ft">
+  <div class="w">
+    <div class="fg">
+      <div>
+        <h3>Head Office</h3>
+        <p>{site.name}<br>{site.office.name}<br>By appointment.</p>
+        <p>Branches: {site.branches.join(', ')} (by appointment).</p>
+        <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a>
+      </div>
+      <div>
+        <h3>Practice Areas</h3>
+        <ul>{nav.slice(0, 8).map((h) => <li><a href={urlOf(h)} target="_blank" rel="noopener">{titleCase(h.crumb || h.h1)}</a></li>)}<li><a href="/practice-areas/" target="_blank" rel="noopener">All Practice Areas</a></li></ul>
+      </div>
+      <div>
+        <h3>Firm</h3>
+        <ul>
+          <li><a href="/about/" target="_blank" rel="noopener">About Us</a></li>
+          <li><a href="/karachi/" target="_blank" rel="noopener">Karachi Lawyers</a></li>
+          <li><a href="/courts-we-appear-in/" target="_blank" rel="noopener">Courts We Appear In</a></li>
+          <li><a href="/contact/" target="_blank" rel="noopener">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Reviewed by {rev ? rev.name : 'our named lawyers'} · Published by {site.name} · Last updated {site.updatedText}<br>© {site.copyrightYear} {site.name}. General information only, not legal advice; no outcome is promised in any matter.</p>
+  </div>
+</footer>
+<a class="btn btn-wa fab" href={waLink} target="_blank" rel="noopener" aria-label="WhatsApp Attorneys of Pakistan">WhatsApp</a>
+</body>
+</html>
