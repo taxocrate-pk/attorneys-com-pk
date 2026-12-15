@@ -22,15 +22,15 @@ export default {
       'Matters go first to our own in-house lawyers. Where our own lawyer is not available in the city or forum concerned, or the matter needs a specialism we do not have in-house, we instruct an independent lawyer or law firm of our network, and we supervise the file. Each lawyer remains professionally responsible for his or her own work. Every practice page shows the name and designation of the lawyer who reviewed it; see [About Us](/about/) for the team and [Courts We Appear In](/courts-we-appear-in/) for the forums.' ] },
     { h2: 'Where We Work: Karachi and Across Pakistan', body: [
       'Our head office is in Karachi, and we are available for meetings there by appointment. For matters in Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad we work through our branches and network lawyers, also by appointment. Read more on our [Karachi page](/karachi/).' ] },
-    { h2: 'Free Consultation and How to Begin', body: [
-      'The first step is a WhatsApp message on 0316 6644789 with a short note of the dispute and photographs of the key documents. We offer a free consultation: 15 minutes free at our office, and by phone (a WhatsApp call) the first 5 minutes are free. After that, we agree the scope and the fee in writing before any work is done. We do not promise outcomes and we do not guarantee timelines.' ] },
+    { h2: 'How to Begin', body: [
+      'The first step is a WhatsApp message on 0316 6644789 with a short note of the dispute and photographs of the key documents. Message us on WhatsApp to arrange a consultation. We agree the scope and the fee in writing before any work is done. We do not promise outcomes and we do not guarantee timelines.' ] },
   ],
   faq: [
     ['What types of cases do Attorneys of Pakistan handle?', 'Commercial and litigation matters: commercial and civil suits, property litigation, recovery of money, cheque dishonour, banking and Banking Court matters, company and shareholder disputes, tax appeals, arbitration, trademark disputes, appeals and due diligence.'],
     ['Do you handle family or criminal cases?', 'No. This site is concentrated on commercial and litigation work, apart from cheque dishonour cases, which have a criminal side.'],
     ['Where is your office?', 'Our head office is Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi, by appointment. We have branches in Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad, also by appointment.'],
     ['How do I contact you?', 'Message us on WhatsApp at 0316 6644789 with the facts and your documents, and we will reply with the next step.'],
-    ['Is the first consultation free?', 'We offer 15 minutes free at our office; by phone (WhatsApp call) the first 5 minutes are free.'],
+    ['How do I arrange a consultation?', 'Message us on WhatsApp to arrange a consultation.'],
     ['Can you take a case outside Karachi?', 'Yes, through our branches and independent network lawyers, with our team supervising the file.'],
   ],
 };

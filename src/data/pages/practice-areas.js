@@ -28,7 +28,7 @@ export default {
   ],
   faq: [
     ['Which practice area covers my dispute?', 'Start with the table above. If your matter spans several areas, for example a bounced cheque and an unpaid contract, our lawyers combine them in one plan.'],
-    ['Do you charge for the first consultation?', 'We offer 15 minutes free at our office; by phone (WhatsApp call) the first 5 minutes are free.'],
+    ['How do I arrange a consultation?', 'Message us on WhatsApp to arrange a consultation.'],
     ['Do you appear in courts outside Karachi?', 'Through our branches and independent network lawyers, with our team supervising the file. See Courts We Appear In.'],
   ],
 };
