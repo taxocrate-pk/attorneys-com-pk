@@ -28,7 +28,7 @@ export default {
   faq: [
     ['What types of cases do Attorneys of Pakistan handle?', 'Commercial and litigation matters: commercial and civil suits, property litigation, recovery of money, cheque dishonour, banking and Banking Court matters, company and shareholder disputes, tax appeals, arbitration, trademark disputes, appeals and due diligence.'],
     ['Do you handle family or criminal cases?', 'No. This site is concentrated on commercial and litigation work, apart from cheque dishonour cases, which have a criminal side.'],
-    ['Where is your office?', 'Our head office is Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi, by appointment. We have branches in Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad, also by appointment.'],
+    ['Where is your office?', 'Our head office is Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi. Visits by appointment only; book on WhatsApp first. We have branches in Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad, also by appointment.'],
     ['How do I contact you?', 'Message us on WhatsApp at 0316 6644789 with the facts and your documents, and we will reply with the next step.'],
     ['Is the first consultation free?', 'We offer 15 minutes free at our office; by phone (WhatsApp call) the first 5 minutes are free.'],
     ['Can you take a case outside Karachi?', 'Yes, through our branches and independent network lawyers, with our team supervising the file.'],

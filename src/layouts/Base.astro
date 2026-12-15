@@ -155,8 +155,8 @@ const imgSrc = page.image ? `/images/${page.image.file}.webp` : null;
     <div class="fg">
       <div>
         <h3>Head Office</h3>
-        <p>{site.name}<br>{site.office.name}<br>By appointment.</p>
-        <p>Branches: {site.branches.join(', ')} (by appointment).</p>
+        <p>{site.name}<br>{site.office.name}<br>Visits by appointment only; book on WhatsApp first.</p>
+        <p>Branches: {site.branches.join(', ')}. Visits by appointment only; book on WhatsApp first.</p>
         <a class="btn btn-wa" href={waLink} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a>
       </div>
       <div>

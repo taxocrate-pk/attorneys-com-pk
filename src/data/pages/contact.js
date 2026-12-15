@@ -1,7 +1,7 @@
 export default {
   type: 'plain', order: 0, slug: 'contact', crumb: 'Contact', kw: 'Contact commercial and litigation lawyers in Karachi',
   title: 'Contact Commercial and Litigation Lawyers in Karachi', h1: 'Contact Commercial and Litigation Lawyers in Karachi',
-  tagline: 'Message us on WhatsApp first. Head office: Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi, by appointment.',
+  tagline: 'Message us on WhatsApp first. Head office: Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi. Visits by appointment only; book on WhatsApp first.',
   desc: 'Contact commercial and litigation lawyers in Karachi on WhatsApp 0316 6644789: head office, branches by appointment and what to send before we meet.',
   related: ['commercial-litigation', 'recovery-of-money', 'cheque-dishonour', 'karachi'], service: 'Commercial and litigation legal services',
   image: { file: 'legal-notices-and-pre-litigation', alt: 'Sealed envelopes with a folded legal letter illustrating how to contact commercial lawyers', title: 'Contact commercial and litigation lawyers in Karachi', desc: 'Flat illustration of sealed envelopes with a folded letter.', caption: 'Start with a short message and clear photographs of your documents.' },
@@ -36,7 +36,7 @@ export default {
   ],
   faq: [
     ['What is your WhatsApp number?', '0316 6644789. All our enquiries on this site are handled through WhatsApp.'],
-    ['Where is your head office?', 'Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi, by appointment.'],
+    ['Where is your head office?', 'Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi. Visits by appointment only; book on WhatsApp first.'],
     ['Is the first consultation free?', 'Up to 15 minutes free at our office; by phone (WhatsApp call) the first 5 minutes are free.'],
     ['Do I need an appointment to visit?', 'Yes, at every office. Please WhatsApp first.'],
     ['Can you act for me if I live outside Karachi?', 'Yes. We work through our branches and independent network lawyers in other cities, with our team supervising the file.'],
