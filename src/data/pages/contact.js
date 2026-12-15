@@ -12,8 +12,8 @@ export default {
       'Please do not send original documents. Keep the originals safe; we will ask to inspect them at the appointment.' ] },
     { h2: 'Head Office and Branches', body: [
       'Our head office is the Karachi office. Branches are by appointment only, so please WhatsApp before you visit.' ], offices: true },
-    { h2: 'Free Consultation: How It Works', body: [
-      'We offer a free consultation of up to 15 minutes when you come to our office. By phone (a WhatsApp call) the first 5 minutes are free. After that, we agree the scope of work and the fee in writing before any work is done. Where a court fee or stamp duty applies, it is an official charge shown separately. We do not promise outcomes.' ] },
+    { h2: 'Arranging a Consultation', body: [
+      'Message us on WhatsApp to arrange a consultation. We agree the scope of work and the fee in writing before any work is done. Where a court fee or stamp duty applies, it is an official charge shown separately. We do not promise outcomes.' ] },
     { h2: 'What to Send Before We Meet', body: [
       { table: { caption: 'Documents by type of matter', head: ['Matter', 'Documents that help'], rows: [
         ['Unpaid invoice or loan', 'Contract or quotation, invoices, delivery proof, ledger, messages and any notice'],
@@ -37,7 +37,7 @@ export default {
   faq: [
     ['What is your WhatsApp number?', '0316 6644789. All our enquiries on this site are handled through WhatsApp.'],
     ['Where is your head office?', 'Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi, by appointment.'],
-    ['Is the first consultation free?', 'Up to 15 minutes free at our office; by phone (WhatsApp call) the first 5 minutes are free.'],
+    ['How do I arrange a consultation?', 'Message us on WhatsApp to arrange a consultation.'],
     ['Do I need an appointment to visit?', 'Yes, at every office. Please WhatsApp first.'],
     ['Can you act for me if I live outside Karachi?', 'Yes. We work through our branches and independent network lawyers in other cities, with our team supervising the file.'],
   ],
