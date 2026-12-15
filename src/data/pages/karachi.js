@@ -1,7 +1,7 @@
 export default {
   type: 'local', order: 0, slug: 'karachi', crumb: 'Karachi', kw: 'Commercial and litigation lawyers in Karachi', service: 'Commercial and litigation legal services in Karachi',
   title: 'Commercial and Litigation Lawyers in Karachi', h1: 'Commercial and Litigation Lawyers in Karachi',
-  tagline: 'Our head office is at Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi. Meetings by appointment: please WhatsApp first.',
+  tagline: 'Our head office is at Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi. Visits are by appointment only; please book on WhatsApp first.',
   desc: 'Commercial and litigation lawyers in Karachi for Sindh High Court, Banking Court and district court matters, from our head office in Gulistan-e-Jauhar.',
   card: 'Our head office and the Karachi courts and forums we work in.',
   reviewer: 'shankar', related: ['banking-courts', 'recovery-of-money', 'property-litigation', 'courts-we-appear-in'],
@@ -34,7 +34,7 @@ export default {
       'We also work in Islamabad, Lahore, Rawalpindi, Hyderabad and Faisalabad through branches and network lawyers, by appointment. See [Courts We Appear In](/courts-we-appear-in/) for the forums we work in and [Practice Areas](/practice-areas/) for the subjects.' ] },
   ],
   faq: [
-    ['Where is your Karachi office?', 'Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi, by appointment.'],
+    ['Where is your Karachi office?', 'Munir Mobile Mall, Block 17, Gulistan-e-Jauhar, Karachi. Visits by appointment only; book on WhatsApp first.'],
     ['Which Karachi courts do you appear in?', 'The High Court of Sindh at Karachi, the Banking Courts, district civil and criminal courts and the tribunals and offices listed in the table, through our lawyers or an independent network lawyer. See Courts We Appear In.'],
     ['Do I need an appointment?', 'Yes. Please WhatsApp 0316 6644789 first so that we can arrange a time with the right lawyer.'],
     ['What should I bring to the first meeting?', 'The contract, invoices, notices, cheque and bank memo, and any court papers, with your identity card.'],

@@ -46,11 +46,11 @@ const tiles = hubs.slice().sort((a, b) => a.order - b.order);
       )}
       {s.offices && (
         <div class="offices">
-          <div class="card"><h3>Karachi: Head Office</h3><p>{site.office.name}. By appointment.</p><a class="btn btn-wa" href={wa()} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a></div>
+          <div class="card"><h3>Karachi: Head Office</h3><p>{site.office.name}. Visits by appointment only; book on WhatsApp first.</p><a class="btn btn-wa" href={wa()} target="_blank" rel="noopener">WhatsApp {site.waDisplay}</a></div>
           {site.cityCards.map((c) => (
-            <div class="card"><h3>{c.city}</h3><p>{c.addr}. By appointment.</p><a class="btn btn-wa" href={`https://wa.me/${c.wa}`} target="_blank" rel="noopener">WhatsApp {c.show}</a></div>
+            <div class="card"><h3>{c.city}</h3><p>{c.addr}. Visits by appointment only; book on WhatsApp first.</p><a class="btn btn-wa" href={`https://wa.me/${c.wa}`} target="_blank" rel="noopener">WhatsApp {c.show}</a></div>
           ))}
-          <div class="card"><h3>Other Branches</h3><p>{site.branches.filter((b) => !['Lahore', 'Islamabad'].includes(b)).join(', ')}: by appointment through WhatsApp.</p></div>
+          <div class="card"><h3>Other Branches</h3><p>{site.branches.filter((b) => !['Lahore', 'Islamabad'].includes(b)).join(', ')}. Visits by appointment only; book on WhatsApp first.</p></div>
         </div>
       )}
     </section>
